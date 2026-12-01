@@ -4,11 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WI Deer Hunting Shooting Hours</title>
-
-  <!-- Google Search Console Verification -->
   <meta name="google-site-verification" content="lq8goJQCY-Cp5OBHYNHgv83SNaifNaJg-93DDb4MsvM" />
-
-  <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y09NFZ3SH7"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -16,607 +12,139 @@
     gtag('js', new Date());
     gtag('config', 'G-Y09NFZ3SH7');
   </script>
-
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <script defer src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <style>
-:root{color-scheme:dark;--bg:#101813;--panel:#18231c;--line:#344339;--ink:#f4f5ed;--muted:#b0bdb1;--accent:#ffb568;--green:#b5d3a9}*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:24px 24px 36px;background:radial-gradient(ellipse at 80% 0%,#233b2a 0%,transparent 48%),#101813;color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}a{color:var(--green);text-underline-offset:4px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.site-header{display:flex;align-items:center;gap:12px;padding:0 0 20px;border-bottom:1px solid var(--line)}.logo-mark{width:46px;height:46px;border-radius:50%;overflow:hidden;background:#253d2b;flex:none}.logo-mark img{width:100%;height:100%;object-fit:cover}.site-title{font-size:17px;font-weight:800;letter-spacing:.04em}.site-subtitle{color:var(--muted);font-size:12px}.header-nav{margin-left:auto;display:flex;gap:24px;font-size:13px}.header-nav a{text-decoration:none}.hero{padding:32px 0 24px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:700}.page-heading{font-size:clamp(32px,5vw,49px);line-height:1.08;letter-spacing:-.045em;margin:8px 0 10px}.muted{color:var(--muted);max-width:670px;margin:0;font-size:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:20px}.tool-grid{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);gap:24px;align-items:start}.section-heading{font-size:18px;margin:0 0 14px;letter-spacing:-.02em}.step{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input[type=date],input[type=text]{width:100%;min-width:0;background:#101a14;color:var(--ink);border:1px solid #46564a;border-radius:9px;padding:12px;min-height:46px;font-size:16px}input::placeholder{color:#9baa9e}#btnUseLocation{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;border:0;border-radius:9px;background:var(--accent);color:#26180b;font-weight:800;margin-top:16px}#btnUseLocation:hover{background:#ffc68d}.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:14px 0}.or:before,.or:after{content:'';height:1px;background:var(--line);flex:1}.tiny{font-size:12px;line-height:1.6;color:var(--muted);margin-top:8px}.suggestions{position:relative}.local-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:25;max-height:240px;overflow:auto;background:#142018;border:1px solid #526557;border-radius:10px;box-shadow:0 10px 25px #0005}.local-suggestions[hidden]{display:none}.local-suggestions button{display:block;width:100%;text-align:left;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px}.local-suggestions button:hover,.local-suggestions button:focus{background:#2c4432}#map{height:292px;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#25382b}.map-note{margin:7px 0 0}.maplibregl-ctrl-attrib a{color:#333}.maplibregl-ctrl-attrib{color:#333}#result{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}#result>.tiny{margin:0}.result-card{border:1px solid #435647;background:#111c15;border-radius:12px;padding:16px}.result-header{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.result-date{font-weight:750;font-size:15px}.pill{background:#2b4431;color:#d4ebc9;border-radius:20px;padding:4px 10px;font-size:12px}.result-meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:9px 0}.time-section{display:grid;grid-template-columns:1fr 1fr;gap:10px}.time-box{background:#1e3022;border:1px solid #344b38;border-radius:10px;padding:13px;min-width:0}.time-label{font-size:12px;color:#d0dbce}.time-value{font-size:clamp(23px,4vw,34px);font-weight:800;letter-spacing:-.05em;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}.time-src{font-size:11px;color:var(--muted)}.modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#08100bd9;z-index:100;padding:16px}.modal{width:100%;max-width:490px;max-height:90dvh;overflow:auto;position:relative;background:var(--panel);border:1px solid #506353;border-radius:18px;padding:24px;box-shadow:0 18px 80px #0008}.modal-close{position:absolute;right:12px;top:12px;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;background:#26372b;color:var(--ink)}.modal-title{font-size:12px;color:var(--green);text-transform:uppercase;letter-spacing:.08em;padding-right:36px;margin-bottom:16px}.modal-location{display:block;font-size:18px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:700;overflow-wrap:anywhere;margin-top:5px}.guide h2,.how h2{margin:0 0 12px;font-size:21px}.guide h3{font-size:15px;margin:0 0 6px}.guide p,.how p{color:var(--muted);margin:0;line-height:1.65}.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}.faq-grid article{border-top:1px solid var(--line);padding-top:15px}.how{display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:center}.how h2{margin:0}.site-footer{border-top:1px solid var(--line);padding-top:20px;font-size:12px;color:var(--muted)}.site-footer-small{margin-top:9px}.footer-domain{color:var(--green)}.site-footer nav{display:flex;gap:18px;flex-wrap:wrap}.legal-note{border-left:3px solid var(--accent);padding-left:10px;margin-top:12px;color:var(--muted);font-size:12px}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:15px;top:15px;background:var(--panel);padding:10px;z-index:200}
-@media(max-width:700px){body{padding:15px 14px 28px}.site-header{padding-bottom:14px}.header-nav{display:none}.hero{padding:23px 0 18px}.card{padding:16px;border-radius:14px;margin-bottom:14px}.tool-grid,.faq-grid,.how{grid-template-columns:1fr;gap:17px}#map{height:220px}.section-heading{margin-bottom:8px}.modal{padding:18px}.time-box{padding:9px}.time-value{font-size:clamp(20px,6vw,29px)}.time-label{font-size:11px}.result-card{padding:12px}.site-subtitle{font-size:11px}}
-</style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9385773359000306" crossorigin="anonymous"></script>
-  <style>.site-footer a,.guide a{color:#86efac}.guide h2{font-size:1.2rem}.guide h3{font-size:1rem}.guide p{line-height:1.6;color:#d1d5db}</style>
-<style>
-body{font-size:17px}.site-title{font-size:19px}.header-nav{font-size:15px}.hero{padding:24px 0 18px}.page-heading{margin:0 0 6px}.muted{font-size:16px}.card{padding:22px}.tool-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:24px}.section-heading,label{font-size:18px;font-weight:700;line-height:1.35;margin:0 0 9px}.location-heading{margin:20px 0 10px}label[for=locationInput]{font-size:16px;margin-bottom:7px}input[type=date],input[type=text]{min-height:52px;font-size:18px;border-color:#718274}#btnUseLocation{min-height:56px;font-size:19px;margin-top:0}.or{font-size:15px;margin:12px 0}.tiny,.legal-note{font-size:14px;line-height:1.5;color:#c4cec3}.local-suggestions button{min-height:50px;font-size:17px}#map{height:350px}.map-panel .section-heading{margin-bottom:10px}#result{margin-top:18px;padding-top:14px}.time-label{font-size:16px;font-weight:650}.time-value{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em}.result-date,.result-meta{font-size:16px}.pill{font-size:14px}.modal-close{width:44px;height:44px;font-size:20px}.modal-location{font-size:20px}.modal-title{padding-right:48px}.help-section{margin:0 0 22px}.help-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0}.help-item>summary{font-size:18px;font-weight:700;padding:15px 18px}.help-item summary,.result-details summary,.data-credits summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.help-item summary::-webkit-details-marker,.result-details summary::-webkit-details-marker,.data-credits summary::-webkit-details-marker{display:none}.help-item summary::after,.result-details summary::after,.data-credits summary::after{content:'+';font-size:23px;color:var(--green);flex:none}.help-item[open]>summary::after,.help-item details[open]>summary::after,.result-details[open]>summary::after,.data-credits[open]>summary::after{content:'−'}summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}.help-content{padding:0 18px 16px;color:#d4ded2}.help-content ol{margin:0;padding-left:24px}.help-content li{padding:4px 0}.faq-list details{border-top:1px solid var(--line)}.faq-list summary{font-weight:650;padding:9px 0;font-size:16px}.faq-list p,.result-details p{margin:0 0 12px;line-height:1.6}.result-details{margin-top:8px;color:var(--muted);font-size:14px}.result-details summary{justify-content:flex-start}.site-footer{font-size:14px}.site-footer nav{gap:12px}.data-credits{max-width:650px}.data-credits summary{justify-content:flex-start}.data-credits .site-footer-small{margin:0 0 12px}
-@media(max-width:700px){body{padding:14px 12px 26px}.hero{padding:18px 0 15px}.card{padding:15px}.tool-grid{grid-template-columns:1fr;gap:19px}#map{height:230px}.time-value{font-size:clamp(24px,7vw,34px)}.time-label{font-size:14px}.result-meta{font-size:14px}.modal{padding:16px}.help-item>summary{padding:12px 15px}.site-title{font-size:17px}}@media(max-width:350px){.time-section{grid-template-columns:1fr}.time-value{font-size:34px}}
-</style>
-<style>
-.ad-placement{margin:24px 0;min-width:0;min-height:116px;text-align:center;padding:8px 0;}
-.ad-label{font-size:12px;color:var(--muted);margin-bottom:6px;}
-.ad-placement .adsbygoogle{display:block;min-width:0;width:100%;}
-.ad-placement:has(.adsbygoogle[data-ad-status="unfilled"]){display:none;}
-@media(max-width:700px){.ad-placement{margin:24px 0;min-height:116px;}}
-</style>
+  <style>
+    :root{color-scheme:dark;--bg:#101813;--panel:#18231c;--line:#35473a;--ink:#f4f5ed;--muted:#b0bdb1;--accent:#ffb568;--green:#b5d3a9;--field:#101a14}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-padding-top:12px}
+    body{max-width:1120px;margin:auto;padding:24px 24px 36px;background:radial-gradient(ellipse at 80% 0%,#233b2a 0%,transparent 48%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+    a{color:var(--green);text-underline-offset:4px}button,input{font:inherit}button,summary{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .site-header{display:flex;align-items:center;gap:12px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+    .logo-mark{width:46px;height:46px;border-radius:50%;overflow:hidden;background:#253d2b;flex:none}.logo-mark img{width:100%;height:100%;object-fit:cover}
+    .site-title{font-size:18px;font-weight:800;letter-spacing:.045em;line-height:1.25}.header-nav{margin-left:auto;display:flex;gap:24px;font-size:14px}.header-nav a{text-decoration:none}
+    .hero{padding:26px 0 18px}.page-heading{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.045em;margin:0 0 6px}.muted{color:var(--muted);margin:0;font-size:15px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:18px;min-width:0}
+    .tool-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:'controls map' 'result result';gap:20px 24px;align-items:start}.controls{grid-area:controls;min-width:0}.map-panel{grid-area:map;min-width:0}
+    .section-heading,label{display:block;font-size:15px;font-weight:700;line-height:1.4;margin:0 0 8px}.location-heading{margin:18px 0 10px}
+    input[type=date],input[type=text]{display:block;width:100%;min-width:0;max-width:100%;min-height:50px;background:var(--field);color:var(--ink);border:1px solid #536657;border-radius:12px;padding:12px;font-size:16px;line-height:1.35}
+    input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}input::placeholder{color:#9baa9e}
+    #btnUseLocation{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--accent);color:#26180b;font-weight:750;padding:12px;line-height:1.3}#btnUseLocation:hover{background:#ffc68d}#btnUseLocation:active{transform:translateY(1px)}
+    .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:12px 0}.or:before,.or:after{content:'';height:1px;background:var(--line);flex:1}
+    .tiny,.legal-note{font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+    .suggestions{position:relative;min-width:0}.local-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:25;max-height:240px;overflow:auto;overscroll-behavior:contain;background:#142018;border:1px solid #526557;border-radius:12px;box-shadow:0 10px 25px #0005}.local-suggestions[hidden]{display:none}.local-suggestions button{display:block;width:100%;min-height:48px;text-align:left;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:12px;overflow-wrap:anywhere}.local-suggestions button:hover,.local-suggestions button:focus{background:#2c4432}
+    #map{height:320px;width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#25382b;position:relative;isolation:isolate}.maplibregl-ctrl-attrib a,.maplibregl-ctrl-attrib{color:#333}.map-toggle{display:none}.map-panel .section-heading{margin-bottom:10px}
+    #result{grid-area:result;min-width:0;scroll-margin:12px}#result>.tiny{margin:0;padding:13px 14px;border:1px dashed #536657;border-radius:12px;background:var(--field)}
+    .result-card{border:1px solid #4a624e;background:#111c15;border-radius:15px;padding:16px;min-width:0}.result-header{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.result-date{font-weight:750;font-size:15px}.pill{background:#2b4431;color:#d4ebc9;border-radius:20px;padding:4px 10px;font-size:12px}.result-meta{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:8px 0 12px;overflow-wrap:anywhere}.result-location{color:var(--ink);font-weight:700;font-size:15px;overflow-wrap:anywhere;margin:0 0 8px}
+    .time-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.time-box{background:#203326;border:1px solid #3b5040;border-radius:12px;padding:14px;min-width:0}.time-label{font-size:13px;font-weight:650;color:#d0dbce;line-height:1.4}.time-value{font-size:clamp(26px,4vw,42px);font-weight:800;line-height:1.2;letter-spacing:-.045em;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:5px}.result-details{margin-top:8px;color:var(--muted);font-size:13px}.result-details summary{justify-content:flex-start}
+    .legal-note{border-left:2px solid #647b63;padding-left:10px;margin:14px 0 0}
+    .help-section{margin:0 0 20px}.help-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0}.help-item>summary{font-size:16px;font-weight:700;padding:13px 16px}.help-item summary,.result-details summary,.data-credits summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.help-item summary::-webkit-details-marker,.result-details summary::-webkit-details-marker,.data-credits summary::-webkit-details-marker{display:none}.help-item summary::after,.result-details summary::after,.data-credits summary::after{content:'+';font-size:21px;color:var(--green);flex:none}.help-item[open]>summary::after,.help-item details[open]>summary::after,.result-details[open]>summary::after,.data-credits[open]>summary::after{content:'−'}.help-content{padding:0 16px 14px;color:#d4ded2;font-size:14px}.help-content ol{margin:0;padding-left:24px}.help-content li{padding:4px 0}.faq-list details{border-top:1px solid var(--line)}.faq-list summary{font-weight:650;padding:9px 0;font-size:15px}.faq-list p,.result-details p{margin:0 0 12px;line-height:1.6}
+    .site-footer{border-top:1px solid var(--line);padding-top:15px;font-size:13px;color:var(--muted)}.site-footer-small{margin-top:9px}.site-footer nav{display:flex;gap:8px 15px;flex-wrap:wrap;align-items:center}.site-footer nav a{display:inline-flex;align-items:center;min-height:44px}.data-credits{max-width:650px}.data-credits summary{justify-content:flex-start}.data-credits .site-footer-small{margin:0 0 12px}
+    .skip-link{position:absolute;left:-9999px}.skip-link:focus{left:15px;top:15px;background:var(--panel);padding:10px;z-index:200}
+    /* One manually placed in-flow advertisement. Overlay settings are managed in AdSense. */
+    .ad-placement{margin:24px 0;min-width:0;min-height:116px;text-align:center;padding:8px 0}.ad-label{font-size:12px;color:var(--muted);margin-bottom:6px}.ad-placement .adsbygoogle{display:block;min-width:0;width:100%}.ad-placement:has(.adsbygoogle[data-ad-status="unfilled"]){display:none}
+    @media(max-width:700px){
+      body{padding:14px max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:var(--bg);font-size:15px}
+      .site-header{padding-bottom:12px;gap:10px}.logo-mark{width:39px;height:39px}.site-title{font-size:16px}.header-nav{display:none}.hero{padding:18px 0 14px}.page-heading{font-size:clamp(26px,7.7vw,34px)}.muted{font-size:13px;line-height:1.4}
+      .card{padding:14px;border-radius:17px;margin-bottom:16px}.tool-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'controls' 'result' 'map';gap:14px}.section-heading,label{font-size:14px;margin-bottom:6px}.location-heading{margin:15px 0 8px}input[type=date],input[type=text]{min-height:48px;font-size:16px}#btnUseLocation{min-height:50px;font-size:16px}.or{margin:9px 0}.tiny,.legal-note{font-size:12px}.local-suggestions{max-height:min(240px,40vh)}
+      .map-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:10px 12px;background:var(--field);color:var(--green);border:1px solid #526557;border-radius:11px;font-weight:650;text-align:left}.map-toggle::after{content:'+';font-size:20px;line-height:1}.map-toggle[aria-expanded=true]::after{content:'−'}.map-panel .section-heading{display:none}.map-panel:not(.is-open) .map-content{display:none}.map-content{margin-top:9px}#map{height:clamp(180px,30svh,270px)}
+      #result>.tiny{padding:11px 12px}.result-card{padding:12px;border-radius:13px}.result-date{font-size:13px}.result-location{font-size:14px}.pill{font-size:11px}.result-meta{font-size:12px;gap:6px 12px;margin:8px 0 10px}.time-section{gap:8px}.time-box{padding:11px 8px}.time-label{font-size:12px}.time-value{font-size:clamp(20px,6.2vw,31px);white-space:normal;line-height:1.15}.result-details{font-size:12px}.legal-note{margin-top:12px}.help-item>summary{font-size:15px;padding:11px 13px}.help-content{padding:0 13px 12px;font-size:13px}.faq-list summary{font-size:14px}.ad-placement{margin:24px 0}
+    }
+    @media(max-width:350px){.time-section{grid-template-columns:1fr}.time-value{font-size:29px}.site-title{font-size:15px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
 <body>
 <a class="skip-link" href="#tool">Skip to shooting hours</a>
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="logo-mark">
-      <img src="whitetail-logo.png" alt="Whitetail deer logo">
-    </div>
-    <div>
-      <div class="site-title">WI HUNTING HOURS</div>
-      
-    </div>
-    <nav class="header-nav" aria-label="Main navigation"><a href="about.html">About</a><a href="#guide-heading">Hunting hours guide</a><a href="https://dnr.wisconsin.gov/topic/hunt">WI DNR</a></nav>
-  </header>
-
-  <main>
-    <div class="hero">
-    <h1 class="page-heading">2026 Shooting Hours</h1>
-    <div class="muted">
-      Deer, bear, small game and fall turkey.
-    </div>
-
-    </div>
-    <section class="card" id="tool" aria-label="Shooting hours calculator"><div class="tool-grid"><div class="controls">
-      <!-- HUNTING DATE AT TOP -->
-      <label for="dateInput">1. Choose a date</label>
-      <input id="dateInput" type="date" />
-
-      <h2 class="section-heading location-heading">2. Set your location</h2>
-      <div class="row-inline">
-        <button id="btnUseLocation">📍 Use My Location</button>
+<header class="site-header">
+  <div class="logo-mark"><img src="whitetail-logo.png" alt="Whitetail deer logo"></div>
+  <div class="site-title">WI HUNTING HOURS</div>
+  <nav class="header-nav" aria-label="Main navigation"><a href="about.html">About</a><a href="#guide-heading">Hunting hours guide</a><a href="https://dnr.wisconsin.gov/topic/hunt">WI DNR</a></nav>
+</header>
+<main>
+  <div class="hero"><h1 class="page-heading">2026 Shooting Hours</h1><div class="muted">Deer, bear, small game and fall turkey.</div></div>
+  <section class="card" id="tool" aria-label="Shooting hours calculator">
+    <div class="tool-grid">
+      <div class="controls">
+        <label for="dateInput">1. Hunting date</label><input id="dateInput" type="date" />
+        <h2 class="section-heading location-heading">2. Set your location</h2>
+        <button id="btnUseLocation" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Use My Location</button>
+        <div class="or">or</div>
+        <label for="locationInput">Search by city or ZIP code</label>
+        <div class="row-inline suggestions"><input id="locationInput" autocomplete="off" aria-label="Wisconsin city, town or ZIP code" type="text" placeholder="City, town or ZIP code" enterkeyhint="search"/><div id="localSuggestions" class="local-suggestions" hidden></div></div>
+        <div class="tiny">City and ZIP results are approximate. Use GPS or the map for exact location.</div>
       </div>
-
-      <div class="or">or</div>
-      <!-- LOCAL LOCATION SEARCH -->
-      <label for="locationInput">Search by city or ZIP code</label>
-      <div class="row-inline suggestions">
-        <input
-          id="locationInput" autocomplete="off" aria-label="Wisconsin city, town or ZIP code"
-          type="text"
-          placeholder="City, town or ZIP code"
-          
-        />
-        <div id="localSuggestions" class="local-suggestions" hidden></div>
+      <div id="result" aria-live="polite"><div class="tiny">Select a location to see shooting hours.</div></div>
+      <div class="map-panel" id="mapPanel">
+        <h2 class="section-heading">Or tap the map</h2>
+        <button type="button" class="map-toggle" id="mapToggle" aria-expanded="false" aria-controls="mapContent">Choose location on map</button>
+        <div class="map-content" id="mapContent"><div id="map" aria-label="Interactive Wisconsin map"></div><p class="tiny">Tap your exact hunting location to calculate hours.</p></div>
       </div>
-
-      <div class="tiny">City and ZIP results are approximate. Use GPS or the map for exact location.</div>
-      </div><div class="map-panel"><h2 class="section-heading">Or tap the map</h2>
-      <div id="map" aria-label="Interactive Wisconsin map"></div></div></div>
-
-      <!-- Status + underlying result card -->
-      <div id="result" aria-live="polite"></div><div class="legal-note">Confirm hours and season rules with the <a href="https://dnr.wisconsin.gov/topic/hunt">Wisconsin DNR</a>.</div>
-    </section>
-
-    <!-- Hunting Hours - Main Display -->
-    <aside class="ad-placement" aria-label="Advertisement">
-      <div class="ad-label">Advertisement</div>
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-9385773359000306"
-           data-ad-slot="5898256449"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (error) { console.warn('Ad unavailable', error); }
-      </script>
-    </aside>
-
-    <section class="help-section" aria-label="Help and information">
-      <details class="help-item" id="guide-heading"><summary>How to use</summary><div class="help-content"><ol><li>Choose your hunting date.</li><li>Use your location, search a city or ZIP, or tap the map.</li><li>Read your legal start and end times.</li></ol></div></details>
-      <details class="help-item"><summary>Frequently asked questions</summary><div class="help-content faq-list">
-        <details><summary>Why do hours vary by location?</summary><p>Wisconsin uses northern and southern tables with longitude-based adjustments. Legal shooting hours are not necessarily sunrise and sunset.</p></details>
-        <details><summary>Which location should I choose?</summary><p>Use GPS at your hunting spot or tap its exact location on the map. City and ZIP results are approximate and may be across a county or zone boundary.</p></details>
-        <details><summary>Can I check a future date?</summary><p>Choose a date, then select your location again. Confirm the date is covered by the official tables and that your season, species and method are permitted.</p></details>
-        <details><summary>What if my location cannot be verified?</summary><p>Try another point inside Wisconsin or search a city or ZIP. Do not rely on an unverified location. Check the <a href="https://dnr.wisconsin.gov/topic/hunt">Wisconsin DNR regulations</a>.</p></details>
-      </div></details>
-    </section>
-    <!-- Hunting Hours - Footer Display -->
-    <aside class="ad-placement" aria-label="Advertisement">
-      <div class="ad-label">Advertisement</div>
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-9385773359000306"
-           data-ad-slot="2401543760"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (error) { console.warn('Ad unavailable', error); }
-      </script>
-    </aside>
+    </div>
+    <div class="legal-note">Confirm hours and season rules with the <a href="https://dnr.wisconsin.gov/topic/hunt">Wisconsin DNR</a>.</div>
+  </section>
+  <section class="help-section" aria-label="Help and information">
+    <details class="help-item" id="guide-heading"><summary>How to use</summary><div class="help-content"><ol><li>Choose your hunting date.</li><li>Use your location, search a city or ZIP, or tap the map.</li><li>Read your legal start and end times.</li></ol></div></details>
+    <details class="help-item"><summary>Frequently asked questions</summary><div class="help-content faq-list">
+      <details><summary>Why do hours vary by location?</summary><p>Wisconsin uses northern and southern tables with longitude-based adjustments. Legal shooting hours are not necessarily sunrise and sunset.</p></details>
+      <details><summary>Which location should I choose?</summary><p>Use GPS at your hunting spot or tap its exact location on the map. City and ZIP results are approximate and may be across a county or zone boundary.</p></details>
+      <details><summary>Can I check a future date?</summary><p>Choose a date. Confirm the date is covered by the official tables and that your season, species and method are permitted.</p></details>
+      <details><summary>What if my location cannot be verified?</summary><p>Try another point inside Wisconsin or search a city or ZIP. Do not rely on an unverified location. Check the <a href="https://dnr.wisconsin.gov/topic/hunt">Wisconsin DNR regulations</a>.</p></details>
+    </div></details>
+  </section>
+  <!-- Hunting Hours - Footer Display: the only manually placed ad -->
+  <aside class="ad-placement" aria-label="Advertisement"><div class="ad-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9385773359000306" data-ad-slot="2401543760" data-ad-format="auto" data-full-width-responsive="true"></ins><script>try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (error) { console.warn('Ad unavailable', error); }</script></aside>
 </main>
-
-  <footer class="site-footer">
-
-    <details class="data-credits"><summary>Map and location data</summary><div class="site-footer-small">Location data: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">U.S. Census TIGER/Line</a> and <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), filtered to Wisconsin.</div></details>
-  <nav class="site-footer-small" aria-label="Site information"><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="https://dnr.wisconsin.gov/topic/hunt">Wisconsin DNR</a></nav>
-</footer>
-
-  <!-- RESULT MODAL -->
-  <div id="resultModal" class="modal-backdrop">
-    <div class="modal" role="dialog" aria-modal="true" aria-label="Shooting hours results">
-      <button class="modal-close" type="button" aria-label="Close">✕</button>
-      <div id="resultModalContent"></div>
-    </div>
-  </div>
-
-  <script>
-    // -----------------------
-    //  STATIC COUNTY DATA
-    // -----------------------
-
-    const COUNTY_LIST = [
-      "Adams","Ashland","Barron","Bayfield","Brown","Buffalo","Burnett",
-      "Calumet","Chippewa","Clark","Columbia","Crawford","Dane","Dodge",
-      "Door","Douglas","Dunn","Eau Claire","Florence","Fond du Lac",
-      "Forest","Grant","Green","Green Lake","Iowa","Iron","Jackson",
-      "Jefferson","Juneau","Kenosha","Kewaunee","La Crosse","Lafayette",
-      "Langlade","Lincoln","Manitowoc","Marathon","Marinette","Marquette",
-      "Menominee","Milwaukee","Monroe","Oconto","Oneida","Outagamie",
-      "Ozaukee","Pepin","Pierce","Polk","Portage","Price","Racine",
-      "Richland","Rock","Rusk","Saint Croix","Sauk","Sawyer","Shawano",
-      "Sheboygan","Taylor","Trempealeau","Vernon","Vilas","Walworth",
-      "Washburn","Washington","Waukesha","Waupaca","Waushara","Winnebago",
-      "Wood"
-    ];
-
-    const NORTHERN_COUNTY_SET = new Set([
-      "Pierce","Dunn","Eau Claire","Clark","Marathon","Shawano","Oconto","Door",
-      "Ashland","Barron","Bayfield","Chippewa","Douglas","Florence","Forest",
-      "Iron","Langlade","Lincoln","Marinette","Oneida","Price","Rusk", "Saint Croix","Sawyer",
-      "Taylor","Vilas","Washburn","Burnett","Polk"
-    ]);
-
-    function determineRegionFromCounty(countyName) {
-      if (!countyName) return null;
-      const normalized = countyName.replace(/county$/i, "").trim();
-      return NORTHERN_COUNTY_SET.has(normalized) ? "northern" : "southern";
-    }
-
-    // -----------------------
-    //  STATE & ELEMENTS
-    // -----------------------
-
-    let NORTHERN_DATA = {};
-    let SOUTHERN_DATA = {};
-
-    let map = null;
-    let mapMarker = null;
-    let geoData = null;
-    let geoPromise = null;
-    let csvReady = null;
-    let locationVersion = 0;
-    let results = [];
-
-    window.userLat = null;
-    window.userLon = null;
-
-    let selectedCounty = '';
-    let lastLocationLabel = '';
-
-    const elements = {
-      btnUseLocation: document.getElementById('btnUseLocation'),
-      locationInput: document.getElementById('locationInput'),
-      dateInput: document.getElementById('dateInput'),
-      result: document.getElementById('result'),
-      resultModal: document.getElementById('resultModal'),
-      resultModalContent: document.getElementById('resultModalContent'),
-      modalClose: document.querySelector('.modal-close')
-    };
-
-    // -----------------------
-    //  UTILITIES
-    // -----------------------
-
-    function isoDateForToday() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2,'0');
-      const day = String(d.getDate()).padStart(2,'0');
-      return `${y}-${m}-${day}`;
-    }
-
-    // Display date like "Nov 23, 2025"
-    function formatDisplayDate(isoStr) {
-      if (!isoStr) return '';
-      const parts = isoStr.split('-');
-      if (parts.length !== 3) return isoStr;
-      const [yStr, mStr, dStr] = parts;
-      const y = parseInt(yStr, 10);
-      const m = parseInt(mStr, 10);
-      const d = parseInt(dStr, 10);
-      if (isNaN(y) || isNaN(m) || isNaN(d)) return isoStr;
-
-      const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-      const monthName = monthNames[m - 1] || mStr;
-      return `${monthName} ${d}, ${y}`;
-    }
-
-    function getMonthDayKeyFromInput() {
-      let val = elements.dateInput.value;
-      if (!val) {
-        val = isoDateForToday();
-      }
-      const parts = val.split('-');
-      if (parts.length !== 3) return null;
-      const month = parseInt(parts[1], 10);
-      const day   = parseInt(parts[2], 10);
-      if (isNaN(month) || isNaN(day)) return null;
-      return `${month}/${day}`;
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-      }[s] || s));
-    }
-
-    function renderMessage(msg) {
-      elements.result.innerHTML = `<div class="tiny">${escapeHtml(msg)}</div>`;
-    }
-
-    function computeZoneFromLon(lon) {
-      if (typeof lon !== 'number' || isNaN(lon)) {
-        return { zone: 'A', offset: 0 };
-      }
-      const west = -lon;
-      if (west < 88) return { zone: 'A', offset: 0 };
-
-      const delta = Math.floor(west - 88);
-      const idx = Math.min(Math.max(delta, 0), 4);
-      const zoneLetter = String.fromCharCode('B'.charCodeAt(0) + idx);
-      const offset = (idx + 1) * 4;
-      return { zone: zoneLetter, offset };
-    }
-
-    function addMinutesToTime(timeStr, minutesToAdd) {
-      if (!timeStr) return '';
-      const parts = timeStr.split(':');
-      if (parts.length < 2) return timeStr;
-
-      let h = parseInt(parts[0], 10);
-      let m = parseInt(parts[1], 10);
-      if (isNaN(h) || isNaN(m)) return timeStr;
-
-      let total = h * 60 + m + minutesToAdd;
-      if (total < 0) total = 0;
-      let hr = Math.floor(total / 60);
-      let mn = total % 60;
-      return hr + ':' + mn.toString().padStart(2, '0');
-    }
-
-    function formatTimeWithAmPm(timeStr, forcePm = false) {
-      if (!timeStr) return '';
-      const parts = timeStr.split(':');
-      if (parts.length < 2) return timeStr;
-      let h = parseInt(parts[0], 10);
-      let m = parseInt(parts[1], 10);
-      if (isNaN(h) || isNaN(m)) return timeStr;
-
-      let suffix = 'AM';
-
-      if (forcePm) {
-        if (h === 0) {
-          h = 12;
-          suffix = 'PM';
-        } else if (h === 12) {
-          suffix = 'PM';
-        } else if (h > 12) {
-          h = h - 12;
-          suffix = 'PM';
-        } else {
-          suffix = 'PM';
-        }
-      } else {
-        if (h === 0) {
-          h = 12;
-          suffix = 'AM';
-        } else if (h === 12) {
-          suffix = 'PM';
-        } else if (h > 12) {
-          h = h - 12;
-          suffix = 'PM';
-        } else {
-          suffix = h < 12 ? 'AM' : 'PM';
-        }
-      }
-
-      return `${h}:${m.toString().padStart(2,'0')} ${suffix}`;
-    }
-
-    // Modal helpers
-    function openResultModal(innerHtml, locationLabel) {
-      const safeLocation = locationLabel ? escapeHtml(locationLabel) : 'Selected Location';
-      elements.resultModalContent.innerHTML = `
-        <div class="modal-title">
-          Shooting Hours For
-          <span class="modal-location">${safeLocation}</span>
-        </div>
-        ${innerHtml}
-      `;
-      elements.resultModal.style.display = 'flex';
-    }
-
-    function closeResultModal() {
-      elements.resultModal.style.display = 'none';
-    }
-
-    // -----------------------
-    //  CSV LOADING
-    // -----------------------
-
-    async function loadCsvData() {
-      try {
-        const [northText, southText] = await Promise.all([
-          fetch('Shooting Hours(Northern).csv').then(r => {if(!r.ok)throw Error('Northern CSV missing');return r.text();}),
-          fetch('Shooting Hours(Southern).csv').then(r => {if(!r.ok)throw Error('Southern CSV missing');return r.text();})
-        ]);
-
-        NORTHERN_DATA = parseCsvToMap(northText, true);
-        SOUTHERN_DATA = parseCsvToMap(southText, false);
-
-        if(locationVersion===0) renderMessage('Select a location to see shooting hours.');
-      } catch (e) {
-        console.error(e);
-        renderMessage('Error loading shooting hours data. Make sure the two CSV files are in the same folder as index.html.');
-      }
-    }
-
-    function parseCsvToMap(csvText, isNorthern) {
-      const out = {};
-      const lines = csvText.trim().split(/\r?\n/);
-      if (lines.length === 0) return out;
-
-      let startIndex = 0;
-      const firstCols = lines[0].split(',');
-      if (firstCols[0].toLowerCase().includes('date')) {
-        startIndex = 1;
-      }
-
-      for (let i = startIndex; i < lines.length; i++) {
-        const line = lines[i].trim();
-        if (!line) continue;
-        const cols = line.split(',');
-
-        if (cols.length < 3) continue;
-
-        const dateStr = (cols[0] || '').trim();
-        const am = (cols[1] || '').trim();
-        const pm = (cols[2] || '').trim();
-
-        if (!dateStr) continue;
-
-        if (isNorthern && String(dateStr).startsWith('1/1/2026')) continue;
-
-        const parts = String(dateStr).split('/');
-        if (parts.length < 2) continue;
-        const month = parseInt(parts[0], 10);
-        const day = parseInt(parts[1], 10);
-        if (isNaN(month) || isNaN(day)) continue;
-
-        const key = `${month}/${day}`;
-        out[key] = { am, pm };
-      }
-      return out;
-    }
-
-    // -----------------------
-    //  CORE COMPUTATION
-    // -----------------------
-
-    function computeTimes() {
-      if (!Object.keys(NORTHERN_DATA).length || !Object.keys(SOUTHERN_DATA).length) {
-        renderMessage('Data is still loading. Please wait a moment or refresh.');
-        return;
-      }
-
-      if (!selectedCounty || !Number.isFinite(window.userLon)) {
-        renderMessage("Select a verified Wisconsin location first.");
-        return;
-      }
-      const county = selectedCounty;
-      const region = determineRegionFromCounty(county);
-
-      const key = getMonthDayKeyFromInput();
-      if (!key) {
-        renderMessage('Invalid date selected.');
-        return;
-      }
-
-      const dataset = region === 'northern' ? NORTHERN_DATA : SOUTHERN_DATA;
-      const row = dataset[key];
-
-      if (!row) {
-        renderMessage(`No shooting hours found for ${key} in the ${region} dataset.`);
-        return;
-      }
-
-      let displayZone = 'A';
-      let offset = 0;
-
-      if (typeof window.userLon === 'number') {
-        const auto = computeZoneFromLon(window.userLon);
-        displayZone = auto.zone;
-        offset = auto.offset;
-      }
-
-      const adjAM = addMinutesToTime(row.am, offset);
-      const adjPM = addMinutesToTime(row.pm, offset);
-
-      const displayAM = formatTimeWithAmPm(adjAM, false);
-      const displayPM = formatTimeWithAmPm(adjPM, true);
-
-      const iso = elements.dateInput.value || isoDateForToday();
-      const dateDisplay = formatDisplayDate(iso);
-      const countyLabel = county || '(county not detected)';
-      const regionLabel = region.charAt(0).toUpperCase() + region.slice(1);
-
-      const cardHtml = `
-        <div class="result-card">
-          <div class="result-header">
-            <div class="result-date">Date: ${escapeHtml(dateDisplay)}</div>
-            <div class="pill">${escapeHtml(regionLabel)} area</div>
-          </div>
-          <div class="result-meta">
-            <div><strong>County:</strong> ${escapeHtml(countyLabel)}</div>
-            <div><strong>Zone:</strong> ${escapeHtml(displayZone)}</div>
-          </div>
-          <div class="time-section">
-            <div class="time-box">
-              <div class="time-label">Shooting starts</div>
-              <div class="time-value">${displayAM || '—'}</div>
-            </div>
-            <div class="time-box">
-              <div class="time-label">Shooting ends</div>
-              <div class="time-value">${displayPM || '—'}</div>
-            </div>
-          </div>
-          <details class="result-details"><summary>Calculation details</summary><p>Base table: ${escapeHtml(row.am || '—')} / ${escapeHtml(row.pm || '—')}. ${escapeHtml(regionLabel)} area, Zone ${escapeHtml(displayZone)} adjustment: ${offset} minutes.</p></details>
-        </div>
-      `;
-
-      // Show result underneath the form
-      elements.result.innerHTML = cardHtml;
-
-      // Also show the same result in the popup
-      openResultModal(cardHtml, lastLocationLabel);
-    }
-
-    // -----------------------
-    //  LOCATION HANDLING
-    // -----------------------
-
-    function normalize(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g,' ').trim(); }
-    async function getGeoData() {
-      if (geoData) return geoData;
-      if (!geoPromise) geoPromise = fetch('wi-geography.json').then(r => {
-        if (!r.ok) throw Error('Geography file unavailable'); return r.json();
-      }).then(d => {
-        if (d.counties?.length !== 72 || !d.places?.length) throw Error('Incomplete geographic data');
-        return geoData = d;
-      }).catch(e => { geoPromise = null; throw e; });
-      return geoPromise;
-    }
-    function inRing(x,y,ring) {
-      let inside=false;
-      for(let i=0,j=ring.length-1;i<ring.length;j=i++) {
-        const [xi,yi]=ring[i], [xj,yj]=ring[j];
-        if ((yi>y)!==(yj>y) && x < (xj-xi)*(y-yi)/(yj-yi)+xi) inside=!inside;
-      }
-      return inside;
-    }
-    function countyAt(lat,lon,data) {
-      const hits=data.counties.filter(c => {
-        const [w,s,e,n]=c.bbox;
-        if(lon<w||lon>e||lat<s||lat>n) return false;
-        return c.polygons.some(p=>inRing(lon,lat,p[0])&&!p.slice(1).some(h=>inRing(lon,lat,h)));
-      });
-      return hits.length===1 ? hits[0].name : '';
-    }
-    function nearestPlace(lat,lon,data) {
-      let best=null, distance=Infinity;
-      for(const p of data.places) {
-        if(p.zip) continue;
-        const d=(lat-p.lat)**2+((lon-p.lon)*Math.cos(lat*Math.PI/180))**2;
-        if(d<distance){distance=d;best=p;}
-      }
-      return best;
-    }
-    function invalidateLocation() {
-      locationVersion++; selectedCounty=''; lastLocationLabel=''; window.userLat=null; window.userLon=null;
-      closeResultModal(); if(mapMarker){mapMarker.remove();mapMarker=null;}
-    }
-    function hideSuggestions(){ document.getElementById('localSuggestions').hidden=true; results=[]; }
-    async function handleLocationChange(lat,lon,sourceLabel,label='',expectedVersion=null) {
-      if(expectedVersion!==null && expectedVersion!==locationVersion)return;
-      invalidateLocation(); const version=locationVersion;
-      hideSuggestions(); renderMessage('Checking Wisconsin location…');
-      try {
-        const data=await getGeoData();
-        if(version!==locationVersion)return;
-        const county=countyAt(lat,lon,data);
-        if(!county || !COUNTY_LIST.includes(county)) {
-          elements.locationInput.value=''; renderMessage('Could not verify a Wisconsin county at this point. Pick a nearby point inside Wisconsin. No shooting hours calculated.'); return;
-        }
-        const nearest=nearestPlace(lat,lon,data);
-        lastLocationLabel=label || `${county} County, WI (${lat.toFixed(5)}, ${lon.toFixed(5)})`;
-        if(!label && nearest) lastLocationLabel=`Near ${nearest.name}, ${county} County, WI (${lat.toFixed(5)}, ${lon.toFixed(5)})`;
-        elements.locationInput.value=lastLocationLabel;
-        selectedCounty=county; window.userLat=lat;window.userLon=lon;
-        if(map) {
-          try { mapMarker=new maplibregl.Marker({color:'#f97316'}).setLngLat([lon,lat]).addTo(map); map.jumpTo({center:[lon,lat],zoom:10}); } catch(e){console.warn('Map unavailable',e);}
-        }
-        await csvReady;
-        if(version===locationVersion) computeTimes();
-      } catch(e) { if(version===locationVersion){console.error(e);renderMessage('Location data unavailable. No shooting hours calculated. Please reload and try again.');} }
-    }
-    function useLocation() {
-      if(!navigator.geolocation){renderMessage('Geolocation is not supported in this browser.');return;}
-      invalidateLocation();hideSuggestions();const version=locationVersion;
-      renderMessage('Requesting device location…');
-      navigator.geolocation.getCurrentPosition(pos=>{
-        if(version!==locationVersion)return;
-        handleLocationChange(pos.coords.latitude,pos.coords.longitude,'device location','',version);
-      },()=>{if(version===locationVersion)renderMessage('Location unavailable. Search for a city or ZIP, or select a map point.');},{timeout:15000,enableHighAccuracy:true,maximumAge:0});
-    }
-    let searchVersion=0;
-    async function showSuggestions() {
-      const version=++searchVersion;const q=normalize(elements.locationInput.value);hideSuggestions();
-      if(q.length<2)return;
-      try {
-        const data=await getGeoData(); if(version!==searchVersion||q!==normalize(elements.locationInput.value))return;
-        results=data.places.map(p=>({p,n:normalize(p.name),z:p.zip||''})).filter(({n,z})=>n.includes(q)||z.startsWith(q)).sort((a,b)=>{
-          const score=v=>v.z===q||v.n===q?0:v.n.startsWith(q)||v.z.startsWith(q)?1:2;
-          return score(a)-score(b)||a.n.localeCompare(b.n);
-        }).slice(0,10).map(v=>v.p);
-        const list=document.getElementById('localSuggestions'); list.replaceChildren();
-        if(!results.length){const msg=document.createElement('div');msg.textContent='No match. Try a city, town or ZIP code.';msg.style.padding='8px';list.append(msg);}
-        for(const p of results){const btn=document.createElement('button');btn.type='button';btn.textContent=`${p.name}${p.zip?' · '+p.zip:''}${p.kind?' · '+p.kind:''}, WI`;btn.addEventListener('click',()=>choosePlace(p));list.append(btn);}
-        list.hidden=false;
-      } catch(e){if(version===searchVersion)renderMessage('Location search data could not be loaded. Please reload.');}
-    }
-    function choosePlace(p){searchVersion++;handleLocationChange(p.lat,p.lon,'local search',`${p.name}${p.zip?' '+p.zip:''}, WI (approximate)`);}
-    function initMap() {
-      try {
-        map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-89.5,44.5],zoom:6,attributionControl:true});
-        map.addControl(new maplibregl.NavigationControl(),'top-right');
-        map.on('click',e=>{searchVersion++;handleLocationChange(e.lngLat.lat,e.lngLat.lng,'map click');});
-      } catch(e){console.warn(e);document.getElementById('map').textContent='Map unavailable. GPS and city/ZIP search still work.';}
-    }
-
-    // -----------------------
-    //  INIT DOM
-    // -----------------------
-
-    document.addEventListener('DOMContentLoaded', () => {
-      elements.dateInput.value = isoDateForToday();
-      csvReady = loadCsvData();
-      initMap();
-      getGeoData().catch(console.warn);
-
-      elements.btnUseLocation.addEventListener('click', useLocation);
-
-      // IMPORTANT: no automatic computeTimes on date change anymore.
-      // User must click "Use My Location" or select a place / map location.
-
-      elements.locationInput.addEventListener('input',()=>{invalidateLocation();renderMessage('Choose a search suggestion to calculate shooting hours.');showSuggestions();});
-      elements.locationInput.addEventListener('keydown',e=>{
-        if(e.key==='Enter'){e.preventDefault();if(results.length===1)choosePlace(results[0]);}
-        if(e.key==='Escape'){searchVersion++;hideSuggestions();}
-      });
-      document.addEventListener('click',e=>{if(!e.target.closest('.suggestions')){searchVersion++;hideSuggestions();}});
-
-      elements.modalClose.addEventListener('click', closeResultModal);
-      document.addEventListener('keydown', e => { if(e.key === 'Escape' && elements.resultModal.style.display === 'flex') closeResultModal(); });
-      elements.resultModal.addEventListener('click', (e) => {
-        if (e.target === elements.resultModal) {
-          closeResultModal();
-        }
-      });
-    });
-  </script>
-
+<footer class="site-footer"><details class="data-credits"><summary>Map and location data</summary><div class="site-footer-small">Location data: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">U.S. Census TIGER/Line</a> and <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), filtered to Wisconsin.</div></details><nav class="site-footer-small" aria-label="Site information"><a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="https://dnr.wisconsin.gov/topic/hunt">Wisconsin DNR</a></nav></footer>
+<script>
+const COUNTY_LIST = ["Adams","Ashland","Barron","Bayfield","Brown","Buffalo","Burnett","Calumet","Chippewa","Clark","Columbia","Crawford","Dane","Dodge","Door","Douglas","Dunn","Eau Claire","Florence","Fond du Lac","Forest","Grant","Green","Green Lake","Iowa","Iron","Jackson","Jefferson","Juneau","Kenosha","Kewaunee","La Crosse","Lafayette","Langlade","Lincoln","Manitowoc","Marathon","Marinette","Marquette","Menominee","Milwaukee","Monroe","Oconto","Oneida","Outagamie","Ozaukee","Pepin","Pierce","Polk","Portage","Price","Racine","Richland","Rock","Rusk","Saint Croix","Sauk","Sawyer","Shawano","Sheboygan","Taylor","Trempealeau","Vernon","Vilas","Walworth","Washburn","Washington","Waukesha","Waupaca","Waushara","Winnebago","Wood"];
+const NORTHERN_COUNTY_SET = new Set(["Pierce","Dunn","Eau Claire","Clark","Marathon","Shawano","Oconto","Door","Ashland","Barron","Bayfield","Chippewa","Douglas","Florence","Forest","Iron","Langlade","Lincoln","Marinette","Oneida","Price","Rusk","Saint Croix","Sawyer","Taylor","Vilas","Washburn","Burnett","Polk"]);
+function determineRegionFromCounty(countyName) { if (!countyName) return null; const normalized = countyName.replace(/county$/i, "").trim(); return NORTHERN_COUNTY_SET.has(normalized) ? "northern" : "southern"; }
+let NORTHERN_DATA = {}, SOUTHERN_DATA = {};
+let map = null, mapMarker = null, geoData = null, geoPromise = null, csvReady = null, locationVersion = 0, results = [];
+window.userLat = null; window.userLon = null;
+let selectedCounty = '', lastLocationLabel = '';
+const elements = {btnUseLocation:document.getElementById('btnUseLocation'),locationInput:document.getElementById('locationInput'),dateInput:document.getElementById('dateInput'),result:document.getElementById('result')};
+const mobile = window.matchMedia('(max-width: 700px)');
+const mapPanel = document.getElementById('mapPanel'), mapToggle = document.getElementById('mapToggle');
+function isoDateForToday() { const d = new Date(); const y = d.getFullYear(); const m = String(d.getMonth()+1).padStart(2,'0'); const day = String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`; }
+function formatDisplayDate(isoStr) { if (!isoStr) return ''; const parts=isoStr.split('-'); if(parts.length!==3)return isoStr;const [yStr,mStr,dStr]=parts;const y=parseInt(yStr,10),m=parseInt(mStr,10),d=parseInt(dStr,10);if(isNaN(y)||isNaN(m)||isNaN(d))return isoStr;const monthNames=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return `${monthNames[m-1]||mStr} ${d}, ${y}`; }
+function getMonthDayKeyFromInput() { const val=elements.dateInput.value||isoDateForToday();const parts=val.split('-');if(parts.length!==3)return null;const month=parseInt(parts[1],10),day=parseInt(parts[2],10);if(isNaN(month)||isNaN(day))return null;return `${month}/${day}`; }
+function escapeHtml(str) { return String(str).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]||s)); }
+function renderMessage(msg) { elements.result.innerHTML=`<div class="tiny">${escapeHtml(msg)}</div>`; }
+function computeZoneFromLon(lon) { if(typeof lon!=='number'||isNaN(lon))return {zone:'A',offset:0};const west=-lon;if(west<88)return {zone:'A',offset:0};const delta=Math.floor(west-88),idx=Math.min(Math.max(delta,0),4);return {zone:String.fromCharCode('B'.charCodeAt(0)+idx),offset:(idx+1)*4}; }
+function addMinutesToTime(timeStr,minutesToAdd) { if(!timeStr)return '';const parts=timeStr.split(':');if(parts.length<2)return timeStr;let h=parseInt(parts[0],10),m=parseInt(parts[1],10);if(isNaN(h)||isNaN(m))return timeStr;let total=h*60+m+minutesToAdd;if(total<0)total=0;let hr=Math.floor(total/60),mn=total%60;return hr+':'+mn.toString().padStart(2,'0'); }
+function formatTimeWithAmPm(timeStr,forcePm=false) { if(!timeStr)return '';const parts=timeStr.split(':');if(parts.length<2)return timeStr;let h=parseInt(parts[0],10),m=parseInt(parts[1],10);if(isNaN(h)||isNaN(m))return timeStr;let suffix='AM';if(forcePm){if(h===0){h=12;suffix='PM';}else if(h===12){suffix='PM';}else if(h>12){h=h-12;suffix='PM';}else{suffix='PM';}}else{if(h===0){h=12;suffix='AM';}else if(h===12){suffix='PM';}else if(h>12){h=h-12;suffix='PM';}else{suffix=h<12?'AM':'PM';}}return `${h}:${m.toString().padStart(2,'0')} ${suffix}`; }
+async function loadCsvData() { try {const [northText,southText]=await Promise.all([fetch('Shooting Hours(Northern).csv').then(r=>{if(!r.ok)throw Error('Northern CSV missing');return r.text();}),fetch('Shooting Hours(Southern).csv').then(r=>{if(!r.ok)throw Error('Southern CSV missing');return r.text();})]);NORTHERN_DATA=parseCsvToMap(northText,true);SOUTHERN_DATA=parseCsvToMap(southText,false);if(locationVersion===0)renderMessage('Select a location to see shooting hours.');}catch(e){console.error(e);renderMessage('Error loading shooting hours data. Make sure the two CSV files are in the same folder as index.html.');} }
+function parseCsvToMap(csvText,isNorthern) { const out={};const lines=csvText.trim().split(/\r?\n/);if(lines.length===0)return out;let startIndex=0;const firstCols=lines[0].split(',');if(firstCols[0].toLowerCase().includes('date'))startIndex=1;for(let i=startIndex;i<lines.length;i++){const line=lines[i].trim();if(!line)continue;const cols=line.split(',');if(cols.length<3)continue;const dateStr=(cols[0]||'').trim(),am=(cols[1]||'').trim(),pm=(cols[2]||'').trim();if(!dateStr)continue;if(isNorthern&&String(dateStr).startsWith('1/1/2026'))continue;const parts=String(dateStr).split('/');if(parts.length<2)continue;const month=parseInt(parts[0],10),day=parseInt(parts[1],10);if(isNaN(month)||isNaN(day))continue;const key=`${month}/${day}`;out[key]={am,pm};}return out; }
+function computeTimes({reveal=false}={}) {
+  if(!Object.keys(NORTHERN_DATA).length||!Object.keys(SOUTHERN_DATA).length){renderMessage('Data is still loading. Please wait a moment or refresh.');return;}
+  if(!selectedCounty||!Number.isFinite(window.userLon)){renderMessage('Select a verified Wisconsin location first.');return;}
+  const county=selectedCounty,region=determineRegionFromCounty(county),key=getMonthDayKeyFromInput();if(!key){renderMessage('Invalid date selected.');return;}
+  const dataset=region==='northern'?NORTHERN_DATA:SOUTHERN_DATA,row=dataset[key];if(!row){renderMessage(`No shooting hours found for ${key} in the ${region} dataset.`);return;}
+  let displayZone='A',offset=0;if(typeof window.userLon==='number'){const auto=computeZoneFromLon(window.userLon);displayZone=auto.zone;offset=auto.offset;}
+  const adjAM=addMinutesToTime(row.am,offset),adjPM=addMinutesToTime(row.pm,offset),displayAM=formatTimeWithAmPm(adjAM,false),displayPM=formatTimeWithAmPm(adjPM,true);
+  const iso=elements.dateInput.value||isoDateForToday(),dateDisplay=formatDisplayDate(iso),countyLabel=county||'(county not detected)',regionLabel=region.charAt(0).toUpperCase()+region.slice(1);
+  elements.result.innerHTML=`<div class="result-card"><div class="result-location">${escapeHtml(lastLocationLabel||'Selected location')}</div><div class="result-header"><div class="result-date">${escapeHtml(dateDisplay)}</div><div class="pill">${escapeHtml(regionLabel)} area</div></div><div class="result-meta"><div><strong>County:</strong> ${escapeHtml(countyLabel)}</div><div><strong>Zone:</strong> ${escapeHtml(displayZone)}</div></div><div class="time-section"><div class="time-box"><div class="time-label">Shooting starts</div><div class="time-value">${escapeHtml(displayAM||'—')}</div></div><div class="time-box"><div class="time-label">Shooting ends</div><div class="time-value">${escapeHtml(displayPM||'—')}</div></div></div><details class="result-details"><summary>Calculation details</summary><p>Base table: ${escapeHtml(row.am||'—')} / ${escapeHtml(row.pm||'—')}. ${escapeHtml(regionLabel)} area, Zone ${escapeHtml(displayZone)} adjustment: ${offset} minutes.</p></details></div>`;
+  if(reveal&&mobile.matches){const bounds=elements.result.getBoundingClientRect();if(bounds.top<0||bounds.bottom>window.innerHeight)elements.result.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+}
+function normalize(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+async function getGeoData(){if(geoData)return geoData;if(!geoPromise)geoPromise=fetch('wi-geography.json').then(r=>{if(!r.ok)throw Error('Geography file unavailable');return r.json();}).then(d=>{if(d.counties?.length!==72||!d.places?.length)throw Error('Incomplete geographic data');return geoData=d;}).catch(e=>{geoPromise=null;throw e;});return geoPromise;}
+function inRing(x,y,ring){let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside;}return inside;}
+function countyAt(lat,lon,data){const hits=data.counties.filter(c=>{const [w,s,e,n]=c.bbox;if(lon<w||lon>e||lat<s||lat>n)return false;return c.polygons.some(p=>inRing(lon,lat,p[0])&&!p.slice(1).some(h=>inRing(lon,lat,h)));});return hits.length===1?hits[0].name:'';}
+function nearestPlace(lat,lon,data){let best=null,distance=Infinity;for(const p of data.places){if(p.zip)continue;const d=(lat-p.lat)**2+((lon-p.lon)*Math.cos(lat*Math.PI/180))**2;if(d<distance){distance=d;best=p;}}return best;}
+function invalidateLocation(){locationVersion++;selectedCounty='';lastLocationLabel='';window.userLat=null;window.userLon=null;if(mapMarker){mapMarker.remove();mapMarker=null;}}
+function hideSuggestions(){document.getElementById('localSuggestions').hidden=true;results=[];}
+function showMapMarker(){if(map&&Number.isFinite(window.userLon)&&Number.isFinite(window.userLat)){try{if(mapMarker)mapMarker.remove();mapMarker=new maplibregl.Marker({color:'#f97316'}).setLngLat([window.userLon,window.userLat]).addTo(map);map.jumpTo({center:[window.userLon,window.userLat],zoom:10});}catch(e){console.warn('Map unavailable',e);}}}
+async function handleLocationChange(lat,lon,sourceLabel,label='',expectedVersion=null){if(expectedVersion!==null&&expectedVersion!==locationVersion)return;invalidateLocation();const version=locationVersion;hideSuggestions();renderMessage('Checking Wisconsin location…');try{const data=await getGeoData();if(version!==locationVersion)return;const county=countyAt(lat,lon,data);if(!county||!COUNTY_LIST.includes(county)){elements.locationInput.value='';renderMessage('Could not verify a Wisconsin county at this point. Pick a nearby point inside Wisconsin. No shooting hours calculated.');return;}const nearest=nearestPlace(lat,lon,data);lastLocationLabel=label||`${county} County, WI (${lat.toFixed(5)}, ${lon.toFixed(5)})`;if(!label&&nearest)lastLocationLabel=`Near ${nearest.name}, ${county} County, WI (${lat.toFixed(5)}, ${lon.toFixed(5)})`;elements.locationInput.value=lastLocationLabel;selectedCounty=county;window.userLat=lat;window.userLon=lon;showMapMarker();await csvReady;if(version===locationVersion)computeTimes({reveal:true});}catch(e){if(version===locationVersion){console.error(e);renderMessage('Location data unavailable. No shooting hours calculated. Please reload and try again.');}}}
+function useLocation(){if(!navigator.geolocation){renderMessage('Geolocation is not supported in this browser.');return;}invalidateLocation();hideSuggestions();const version=locationVersion;renderMessage('Requesting device location…');navigator.geolocation.getCurrentPosition(pos=>{if(version!==locationVersion)return;handleLocationChange(pos.coords.latitude,pos.coords.longitude,'device location','',version);},()=>{if(version===locationVersion)renderMessage('Location unavailable. Search for a city or ZIP, or select a map point.');},{timeout:15000,enableHighAccuracy:true,maximumAge:0});}
+let searchVersion=0;
+async function showSuggestions(){const version=++searchVersion,q=normalize(elements.locationInput.value);hideSuggestions();if(q.length<2)return;try{const data=await getGeoData();if(version!==searchVersion||q!==normalize(elements.locationInput.value))return;results=data.places.map(p=>({p,n:normalize(p.name),z:p.zip||''})).filter(({n,z})=>n.includes(q)||z.startsWith(q)).sort((a,b)=>{const score=v=>v.z===q||v.n===q?0:v.n.startsWith(q)||v.z.startsWith(q)?1:2;return score(a)-score(b)||a.n.localeCompare(b.n);}).slice(0,10).map(v=>v.p);const list=document.getElementById('localSuggestions');list.replaceChildren();if(!results.length){const msg=document.createElement('div');msg.textContent='No match. Try a city, town or ZIP code.';msg.style.padding='8px';list.append(msg);}for(const p of results){const btn=document.createElement('button');btn.type='button';btn.textContent=`${p.name}${p.zip?' · '+p.zip:''}${p.kind?' · '+p.kind:''}, WI`;btn.addEventListener('click',()=>choosePlace(p));list.append(btn);}list.hidden=false;}catch(e){if(version===searchVersion)renderMessage('Location search data could not be loaded. Please reload.');}}
+function choosePlace(p){searchVersion++;elements.locationInput.blur();handleLocationChange(p.lat,p.lon,'local search',`${p.name}${p.zip?' '+p.zip:''}, WI (approximate)`);}
+function initMap(){if(map)return;try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-89.5,44.5],zoom:6,attributionControl:true});map.addControl(new maplibregl.NavigationControl(),'top-right');map.on('click',e=>{searchVersion++;handleLocationChange(e.lngLat.lat,e.lngLat.lng,'map click');});showMapMarker();}catch(e){console.warn(e);document.getElementById('map').textContent='Map unavailable. GPS and city/ZIP search still work.';}}
+function updateMapVisibility(){if(!mobile.matches||mapPanel.classList.contains('is-open')){initMap();if(map)requestAnimationFrame(()=>map.resize());}}
+document.addEventListener('DOMContentLoaded',()=>{elements.dateInput.value=isoDateForToday();csvReady=loadCsvData();updateMapVisibility();getGeoData().catch(console.warn);elements.btnUseLocation.addEventListener('click',()=>{searchVersion++;useLocation();});mapToggle.addEventListener('click',()=>{const open=mapPanel.classList.toggle('is-open');mapToggle.setAttribute('aria-expanded',String(open));if(open)updateMapVisibility();});mobile.addEventListener('change',updateMapVisibility);elements.dateInput.addEventListener('change',()=>{if(selectedCounty&&Number.isFinite(window.userLon)){computeTimes();}});elements.locationInput.addEventListener('input',()=>{invalidateLocation();renderMessage('Choose a search suggestion to calculate shooting hours.');showSuggestions();});elements.locationInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(results.length===1)choosePlace(results[0]);}if(e.key==='Escape'){searchVersion++;hideSuggestions();}});document.addEventListener('click',e=>{if(!e.target.closest('.suggestions')){searchVersion++;hideSuggestions();}});});
+</script>
 </body>
 </html>
